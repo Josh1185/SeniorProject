@@ -14,7 +14,6 @@ import { ItineraryList } from '../../components/itinerary/ItineraryList';
 export function ItineraryPage() {
   // ----- 1. Route parameters -----
   const { tripId } = useParams();
-  console.log('ItineraryPage tripId:', tripId);
 
   // ----- 2. Hook usage -----
   const itinerary = useItinerary(tripId);
