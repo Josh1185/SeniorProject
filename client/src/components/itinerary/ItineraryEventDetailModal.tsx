@@ -93,7 +93,7 @@ export function ItineraryEventDetailModal({
               <button
                 type="button"
                 onClick={() => onEdit(event)}
-                className="rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 hover:bg-ink-100"
+                className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 duration-150 hover:bg-ink-100"
               >
                 Edit
               </button>
@@ -104,7 +104,7 @@ export function ItineraryEventDetailModal({
                   deleteMutation.reset();
                   setIsDeleteConfirmOpen(true);
                 }}
-                className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                className="cursor-pointer rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 duration-150 hover:bg-red-50"
               >
                 Delete
               </button>
