@@ -11,7 +11,8 @@
  *              the whole width, and a hamburger drawer is more machinery than
  *              seven links justify.
  *
- * LAST UPDATED: 2026-10-11 - File Created (Josh Iehle)
+ * LAST UPDATED: 2026-11-30 - Stop the rail stretching to page height (Josh Iehle)
+ *               2026-10-11 - File Created (Josh Iehle)
  */
 
 // -------------------- Module and lib imports --------------------
@@ -58,7 +59,17 @@ export function TripSidebar() {
   return (
     <nav
       aria-label="Trip sections"
-      className="flex shrink-0 flex-col lg:w-52 lg:rounded-lg lg:border lg:border-ink-300 lg:bg-ink-150 lg:p-3"
+      /*
+       * lg:self-start is the whole fix for the stretching rail.
+       *
+       * The workspace layout is a flex row, and a flex row stretches its
+       * children to the height of the tallest one by default. The tallest one
+       * is the page, so a trip with a fourteen-day itinerary dragged this box
+       * down fourteen days' worth with nothing in it but seven links.
+       * self-start opts out: the rail is now exactly as tall as its own
+       * contents, whatever is beside it.
+       */
+      className="flex shrink-0 flex-col lg:w-52 lg:self-start lg:rounded-lg lg:border lg:border-ink-300 lg:bg-ink-150 lg:p-3"
     >
       {/* overflow-x-auto on mobile lets the seven tabs scroll sideways rather
           than wrapping into a tall block that pushes the content down. */}
@@ -80,7 +91,11 @@ export function TripSidebar() {
       </ul>
 
       {/* Desktop only. On mobile the header logo already goes back to the
-          dashboard, so a second control would be redundant in scarce space. */}
+          dashboard, so a second control would be redundant in scarce space.
+
+          mt-auto is now a no-op - there is no spare height left to push
+          against - but it is harmless and still correct if this box ever gets
+          a fixed height. pt-4 is what actually separates it from the links. */}
       <div className="mt-auto hidden pt-4 lg:block">
         <NavLink
           to="/dashboard"
