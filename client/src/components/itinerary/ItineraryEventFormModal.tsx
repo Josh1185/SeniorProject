@@ -392,7 +392,7 @@ const reservations = reservationsQuery.data?.reservations ?? [];
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="rounded-md border border-border px-4 py-2 text-sm font-medium text-ink-900 hover:bg-surface-muted disabled:opacity-50"
+            className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 duration-150 hover:bg-ink-100"
           >
             Cancel
           </button>
@@ -400,7 +400,7 @@ const reservations = reservationsQuery.data?.reservations ?? [];
           <button
             type="submit"
             disabled={isPending || !tripId}
-            className="cursor-pointer rounded-md border border-ink-300 bg-ink-900 px-4 py-2 text-sm font-medium text-white duration-150 hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white duration-150 hover:bg-brand-700 disabled:opacity-50"
           >
             {isPending
               ? 'Saving...'

@@ -550,7 +550,7 @@ export function ReservationFormModal({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 hover:bg-ink-100 disabled:opacity-50"
+            className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 duration-150 hover:bg-ink-100"
           >
             Cancel
           </button>
@@ -558,7 +558,7 @@ export function ReservationFormModal({
           <button
             type="submit"
             disabled={isPending}
-            className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white duration-150 hover:bg-brand-700 disabled:opacity-50"
           >
             {isPending
               ? 'Saving…'
