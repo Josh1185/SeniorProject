@@ -1,7 +1,8 @@
-
 /**
  * FILE: ItineraryPage.tsx
  * DESCRIPTION: The trip's day-by-day itinerary and event management screen.
+ *
+ * LAST UPDATED: 2026-11-30 - Two-column day layout on desktop (Josh Iehle)
  */
 
 // -------------------- Module and lib imports --------------------
@@ -33,7 +34,7 @@ export function ItineraryPage() {
         <button
           type="button"
           onClick={() => void itinerary.refetch()}
-          className="mt-3 text-sm font-medium text-red-700 underline"
+          className="mt-3 cursor-pointer text-sm font-medium text-red-700 underline"
         >
           Try again
         </button>
@@ -56,11 +57,14 @@ export function ItineraryPage() {
         </p>
       </div>
 
+      {/* Full width here, unlike the Overview card, so the days go two-up on
+          a large screen instead of a single long column. */}
       <ItineraryList
         tripId={tripId}
         startDate={itinerary.data.startDate}
         endDate={itinerary.data.endDate}
         events={itinerary.data.events}
+        columns={2}
       />
     </div>
   );
