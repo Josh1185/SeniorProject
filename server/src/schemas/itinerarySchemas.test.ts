@@ -1,4 +1,3 @@
-
 /**
  * FILE: itinerarySchemas.test.ts
  * DESCRIPTION: Unit tests for itinerary event validation schemas.
@@ -9,10 +8,7 @@
 // -------------------- Module imports --------------------
 
 import { describe, expect, it } from 'vitest';
-import {
-  createItineraryEventSchema,
-  updateItineraryEventSchema,
-} from './itinerarySchemas';
+import { createItineraryEventSchema, updateItineraryEventSchema } from './itinerarySchemas';
 
 // -------------------- Test Helpers --------------------
 
@@ -131,7 +127,7 @@ describe('createItineraryEventSchema', () => {
     expect(result.success).toBe(true);
   });
 
-    // ----- Activity and Reservation Links -----
+  // ----- Activity and Reservation Links -----
 
   it('accepts an event linked to an activity', () => {
     expect(
@@ -241,14 +237,13 @@ describe('createItineraryEventSchema', () => {
   });
 
   it('rejects a missing time zone', () => {
-  const { timeZone: _timeZone, ...withoutTimeZone } = VALID_EVENT;
+    const { timeZone: _timeZone, ...withoutTimeZone } = VALID_EVENT;
 
-  expect(createItineraryEventSchema.safeParse(withoutTimeZone).success).toBe(false);
-});
+    expect(createItineraryEventSchema.safeParse(withoutTimeZone).success).toBe(false);
+  });
 });
 
 // -------------------- Update Schema --------------------
-
 
 describe('updateItineraryEventSchema', () => {
   const TIME_ZONE = 'America/New_York';
@@ -381,7 +376,7 @@ describe('updateItineraryEventSchema', () => {
       }).success,
     ).toBe(true);
   });
-    // ----- Activity and Reservation Links -----
+  // ----- Activity and Reservation Links -----
 
   it('accepts an activity link update', () => {
     expect(

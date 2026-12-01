@@ -18,10 +18,7 @@ export function useItineraryEvent(
   itineraryEventId: string | undefined,
 ) {
   return useQuery({
-    queryKey: itineraryKeys.detail(
-      tripId ?? '',
-      itineraryEventId ?? '',
-    ),
+    queryKey: itineraryKeys.detail(tripId ?? '', itineraryEventId ?? ''),
 
     queryFn: () => {
       if (!tripId || !itineraryEventId) {

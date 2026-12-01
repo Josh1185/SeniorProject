@@ -1,4 +1,3 @@
-
 /**
  * FILE: itineraryRoutes.ts
  * DESCRIPTION: The router for itinerary module endpoints.

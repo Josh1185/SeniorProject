@@ -50,6 +50,26 @@ export function ActivityDetailModal({
       title={activity?.name ?? ''}
       isLoading={detail.isLoading}
       error={detail.error as Error | null}
+      actions={
+        data ? (
+          <>
+            <button
+              type="button"
+              onClick={() => onEdit(data)}
+              className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 duration-150 hover:bg-ink-100"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              onClick={() => onDelete(data)}
+              className="cursor-pointer rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 duration-150 hover:bg-red-50"
+            >
+              Delete
+            </button>
+          </>
+        ) : undefined
+      }
     >
       <DetailField label="Location">{data?.locationName}</DetailField>
 
@@ -93,27 +113,6 @@ export function ActivityDetailModal({
       <DetailField label="Description" full>
         {data?.description}
       </DetailField>
-
-      {/* Allow editing or deleting the selected activity. */}
-      {data && (
-        <div className="mt-4 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => onEdit(data)}
-            className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Edit Activity
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onDelete(data)}
-            className="cursor-pointer rounded-md border border-red-600 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-          >
-            Delete Activity
-          </button>
-        </div>
-      )}
     </DetailModal>
   );
 }

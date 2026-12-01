@@ -23,15 +23,9 @@ import { reservationKeys } from '../../lib/queryKeys';
  * Retrieves full reservation details when the user selects a row.
  * The query stays disabled when no reservation is selected.
  */
-export function useReservation(
-  tripId: string | undefined,
-  reservationId: string | undefined,
-) {
+export function useReservation(tripId: string | undefined, reservationId: string | undefined) {
   return useQuery({
-    queryKey: reservationKeys.detail(
-      tripId ?? '',
-      reservationId ?? '',
-    ),
+    queryKey: reservationKeys.detail(tripId ?? '', reservationId ?? ''),
 
     queryFn: () => fetchReservation(tripId!, reservationId!),
 

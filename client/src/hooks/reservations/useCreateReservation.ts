@@ -16,8 +16,7 @@ export function useCreateReservation(tripId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (body: CreateReservationBody) =>
-      createReservation(tripId, body),
+    mutationFn: (body: CreateReservationBody) => createReservation(tripId, body),
 
     onSuccess: () => {
       void queryClient.invalidateQueries({

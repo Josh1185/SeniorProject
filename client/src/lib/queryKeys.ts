@@ -85,17 +85,13 @@ export const reservationKeys = {
 // -------------------- Itinerary Module --------------------
 
 export const itineraryKeys = {
-  all: (tripId: string) =>
-    ['trips', tripId, 'itinerary'] as const,
+  all: (tripId: string) => ['trips', tripId, 'itinerary'] as const,
 
-  lists: (tripId: string) =>
-    [...itineraryKeys.all(tripId), 'list'] as const,
+  lists: (tripId: string) => [...itineraryKeys.all(tripId), 'list'] as const,
 
-  list: (tripId: string) =>
-    [...itineraryKeys.lists(tripId)] as const,
+  list: (tripId: string) => [...itineraryKeys.lists(tripId)] as const,
 
-  details: (tripId: string) =>
-    [...itineraryKeys.all(tripId), 'detail'] as const,
+  details: (tripId: string) => [...itineraryKeys.all(tripId), 'detail'] as const,
 
   detail: (tripId: string, itineraryEventId: string) =>
     [...itineraryKeys.details(tripId), itineraryEventId] as const,

@@ -35,12 +35,7 @@ import { useActionState, useState } from 'react';
 import { readFormValues } from '../../lib/formState';
 import { toDateInputValue } from '../../lib/format';
 import { formatCents } from '../../lib/format';
-import {
-  centsToDollars,
-  dollarsToCents,
-  MAX_AMOUNT_CENTS,
-  previewSplit,
-} from '../../lib/money';
+import { centsToDollars, dollarsToCents, MAX_AMOUNT_CENTS, previewSplit } from '../../lib/money';
 
 // -------------------- Hook imports --------------------
 import { useAuth } from '../../lib/auth/useAuth';

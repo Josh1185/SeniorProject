@@ -1,4 +1,3 @@
-
 /**
  * FILE: itinerarySchemas.ts
  * DESCRIPTION: Validation schemas for itinerary event requests.
@@ -10,10 +9,8 @@ import { z } from 'zod';
 
 // -------------------- Shared Helpers --------------------
 
-const coordinatesPaired = (data: {
-  latitude?: number | null;
-  longitude?: number | null;
-}) => (data.latitude == null) === (data.longitude == null);
+const coordinatesPaired = (data: { latitude?: number | null; longitude?: number | null }) =>
+  (data.latitude == null) === (data.longitude == null);
 
 const coordinatesPairedError = {
   message: 'Latitude and longitude must be provided together',
@@ -61,8 +58,7 @@ const itineraryEventFields = z.object({
 export const createItineraryEventSchema = itineraryEventFields
   .refine(
     (data) =>
-      data.endDateTime == null ||
-      new Date(data.endDateTime) >= new Date(data.startDateTime),
+      data.endDateTime == null || new Date(data.endDateTime) >= new Date(data.startDateTime),
     {
       message: 'End date/time must be on or after the start date/time',
       path: ['endDateTime'],
@@ -71,9 +67,7 @@ export const createItineraryEventSchema = itineraryEventFields
   .refine(coordinatesPaired, coordinatesPairedError)
   .refine(itineraryLinksExclusive, itineraryLinksExclusiveError);
 
-export type CreateItineraryEventInput = z.infer<
-  typeof createItineraryEventSchema
->;
+export type CreateItineraryEventInput = z.infer<typeof createItineraryEventSchema>;
 
 // -------------------- Update Schema --------------------
 
@@ -83,12 +77,9 @@ export const updateItineraryEventSchema = itineraryEventFields
   .extend({
     timeZone: z.string().trim().min(1, 'Time zone is required'),
   })
-  .refine(
-    (data) => Object.keys(data).some((key) => key !== 'timeZone'),
-    {
-      message: 'Provide at least one field to update',
-    },
-  )
+  .refine((data) => Object.keys(data).some((key) => key !== 'timeZone'), {
+    message: 'Provide at least one field to update',
+  })
   .refine(
     (data) =>
       data.startDateTime === undefined ||
@@ -103,6 +94,4 @@ export const updateItineraryEventSchema = itineraryEventFields
   .refine(coordinatesPaired, coordinatesPairedError)
   .refine(itineraryLinksExclusive, itineraryLinksExclusiveError);
 
-export type UpdateItineraryEventInput = z.infer<
-  typeof updateItineraryEventSchema
->;
+export type UpdateItineraryEventInput = z.infer<typeof updateItineraryEventSchema>;

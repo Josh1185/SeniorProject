@@ -53,9 +53,7 @@ function InvitationCard({
     <li className="rounded-lg border border-ink-300 p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-semibold text-ink-900">
-            {invitation.trip.name}
-          </h2>
+          <h2 className="truncate text-lg font-semibold text-ink-900">{invitation.trip.name}</h2>
 
           <p className="mt-1 text-sm text-ink-700">{invitation.trip.destination}</p>
 
@@ -65,9 +63,7 @@ function InvitationCard({
 
           <p className="mt-3 text-sm text-ink-700">
             Invited by{' '}
-            <span className="font-medium text-ink-900">
-              {invitation.invitedBy.displayName}
-            </span>
+            <span className="font-medium text-ink-900">{invitation.invitedBy.displayName}</span>
           </p>
         </div>
 
@@ -161,9 +157,7 @@ export function InvitationsPage() {
     <div>
       <div>
         <h1 className="text-2xl font-semibold text-ink-900">Trip Invites</h1>
-        <p className="mt-1 text-sm text-ink-700">
-          Trips you have been invited to join.
-        </p>
+        <p className="mt-1 text-sm text-ink-700">Trips you have been invited to join.</p>
       </div>
 
       <div className="mt-6">

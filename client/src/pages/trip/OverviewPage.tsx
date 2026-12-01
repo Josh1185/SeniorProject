@@ -1,9 +1,10 @@
 /**
  * FILE: OverviewPage.tsx
  * DESCRIPTION: Trip workspace overview displaying trip information,
- *              members, itinerary, and reservations.
+ *              members, activities, itinerary, expenses and reservations.
  *
- * LAST UPDATED: 2026-11-27 - Add activities overview (Brandon Douglass)
+ * LAST UPDATED: 2026-11-30 - Replace the expenses placeholder with a real summary (Josh Iehle)
+ *               2026-11-27 - Add activities overview (Brandon Douglass)
  *               2026-11-23 - Add scrollable reservations overview (Antony Benitez)
  *               2026-10-16 - Member initials via Avatar (Josh Iehle)
  *               2026-10-13 - Hooks, owner actions, date fix (Josh Iehle)
@@ -22,9 +23,10 @@ import { useDeleteTrip } from '../../hooks/trips/useDeleteTrip';
 import { useTrip } from '../../hooks/trips/useTrip';
 import { useItinerary } from '../../hooks/itinerary/useItinerary';
 import { useActivities } from '../../hooks/activities/useActivities';
+import { useExpenses } from '../../hooks/expenses/useExpenses';
 import { useReservations } from '../../hooks/reservations/useReservations';
 
-import { formatCents, formatDateRange } from '../../lib/format';
+import { formatCents, formatDate, formatDateRange } from '../../lib/format';
 
 // -------------------- Component imports --------------------
 import { Avatar } from '../../components/Avatar';
@@ -54,11 +56,6 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       <dd className="text-sm font-medium text-ink-900">{children}</dd>
     </div>
   );
-}
-
-/** Placeholder for features that have not been implemented. */
-function NotBuiltYet({ feature }: { feature: string }) {
-  return <p className="text-sm text-ink-700">{feature} is not built yet.</p>;
 }
 
 // -------------------- Reservation Helpers --------------------
@@ -96,6 +93,13 @@ function formatReservationDate(value: string | null): string {
   });
 }
 
+// -------------------- Expense Helpers --------------------
+
+/** "3 people" / "1 person". Same wording the expense list uses. */
+function describeSplit(count: number): string {
+  return `${count} ${count === 1 ? 'person' : 'people'}`;
+}
+
 // -------------------- Main Component --------------------
 
 export function OverviewPage() {
@@ -118,6 +122,14 @@ export function OverviewPage() {
   const reservations = useReservations(tripId, {
     sort: 'startDateTime',
     order: 'asc',
+  });
+
+  // Most recent first, which is what someone glancing at an overview wants.
+  // No `search`, so this is a different cache key from the one the Expenses
+  // page uses with filters applied - the two never fight over one entry.
+  const expenses = useExpenses(tripId, {
+    sort: 'expenseDate',
+    order: 'desc',
   });
 
   const deleteTrip = useDeleteTrip(tripId ?? '');
@@ -161,6 +173,12 @@ export function OverviewPage() {
   });
 
   const reservationItems = reservations.data?.reservations ?? [];
+
+  const expenseItems = expenses.data?.expenses ?? [];
+
+  // The server's total for the whole trip. Not a sum of the rows above it -
+  // one number computed in two places is one number that can disagree.
+  const expenseTotalCents = expenses.data?.totalCents ?? 0;
 
   // ----- 5. Render -----
 
@@ -382,6 +400,9 @@ export function OverviewPage() {
             )}
 
             {!itinerary.isLoading && !itinerary.error && itinerary.data && (
+              // No `columns` prop: the overview card is already half the grid,
+              // so the days stay stacked here while the Itinerary PAGE asks
+              // for two.
               <ItineraryList
                 tripId={tripId}
                 startDate={itinerary.data.startDate}
@@ -396,7 +417,109 @@ export function OverviewPage() {
         {/* ---------- Expenses ---------- */}
 
         <Card title="Expenses">
-          <NotBuiltYet feature="Expense tracking" />
+          {/* Loading State */}
+
+          {expenses.isLoading && <p className="text-sm text-ink-700">Loading expenses…</p>}
+
+          {/* Error State */}
+
+          {expenses.error && (
+            <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+              <p className="text-sm text-red-700">{(expenses.error as Error).message}</p>
+
+              <button
+                type="button"
+                onClick={() => void expenses.refetch()}
+                className="mt-2 cursor-pointer text-sm text-red-700 underline"
+              >
+                Try again
+              </button>
+            </div>
+          )}
+
+          {/* Empty State */}
+
+          {!expenses.isLoading && !expenses.error && expenseItems.length === 0 && (
+            <div className="space-y-3">
+              <p className="text-sm text-ink-700">No expenses recorded for this trip yet.</p>
+
+              <Link
+                to="expenses"
+                className="inline-block text-sm font-medium text-brand-600 hover:underline"
+              >
+                Add Expense &gt;
+              </Link>
+            </div>
+          )}
+
+          {/* Expenses List */}
+
+          {!expenses.isLoading && !expenses.error && expenseItems.length > 0 && (
+            <div className="space-y-3">
+              {/* Expense Count and View All */}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-ink-700">
+                  Showing {expenseItems.length} {expenseItems.length === 1 ? 'expense' : 'expenses'}
+                </p>
+
+                <Link to="expenses" className="text-xs font-medium text-brand-600 hover:underline">
+                  View All &gt;
+                </Link>
+              </div>
+
+              {/* Scrollable List */}
+
+              <div
+                role="region"
+                aria-label="Trip expense summaries"
+                tabIndex={0}
+                className="max-h-[400px] space-y-3 overflow-y-auto overscroll-contain pr-2"
+              >
+                {expenseItems.map((expense) => (
+                  <div key={expense.id} className="rounded-lg border border-ink-300 p-4">
+                    {/* Title and Amount */}
+
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      {/* min-w-0 so a long title ellipses instead of pushing
+                          the amount out of the card. */}
+                      <h3 className="min-w-0 truncate text-sm font-semibold text-ink-900">
+                        {expense.title}
+                      </h3>
+
+                      {/* tabular-nums so a column of amounts lines up. */}
+                      <span className="shrink-0 text-sm font-semibold text-ink-900 tabular-nums">
+                        {formatCents(expense.amountCents)}
+                      </span>
+                    </div>
+
+                    {/* Payer and Date */}
+
+                    <p className="mt-2 text-xs text-ink-700">
+                      Paid by {expense.paidBy.displayName} · {formatDate(expense.expenseDate)}
+                    </p>
+
+                    {/* Split */}
+
+                    <p className="mt-1 text-xs text-ink-700">
+                      Split {describeSplit(expense.participantCount)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Total - OUTSIDE the scroll region, so it stays visible no
+                  matter how far down the list someone has scrolled. */}
+
+              <div className="flex items-center justify-between border-t border-ink-300 pt-3">
+                <span className="text-xs text-ink-700">Total trip spending</span>
+
+                <span className="text-sm font-semibold text-ink-900 tabular-nums">
+                  {formatCents(expenseTotalCents)}
+                </span>
+              </div>
+            </div>
+          )}
         </Card>
 
         {/* ---------- Reservations (R3-R5) ---------- */}

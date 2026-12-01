@@ -122,20 +122,14 @@ function InvitationCard({
 }
 
 // -------------------- Component --------------------
-export function TripInvitationList({
-  invitations,
-  onRevoke,
-  revokingId,
-}: TripInvitationListProps) {
+export function TripInvitationList({ invitations, onRevoke, revokingId }: TripInvitationListProps) {
   // Built inside the component rather than at module scope: the action column
   // closes over onRevoke, which is a prop. Rebuilding a four-element array
   // per render costs nothing.
   const columns: Column<TripInvitation>[] = [
     {
       header: 'Email',
-      cell: (invitation) => (
-        <span className="font-medium text-ink-900">{invitation.email}</span>
-      ),
+      cell: (invitation) => <span className="font-medium text-ink-900">{invitation.email}</span>,
     },
     {
       header: 'Status',
@@ -169,11 +163,7 @@ export function TripInvitationList({
       getKey={(invitation) => invitation.id}
       columns={columns}
       renderCard={(invitation) => (
-        <InvitationCard
-          invitation={invitation}
-          onRevoke={onRevoke}
-          revokingId={revokingId}
-        />
+        <InvitationCard invitation={invitation} onRevoke={onRevoke} revokingId={revokingId} />
       )}
     />
   );

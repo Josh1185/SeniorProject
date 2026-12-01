@@ -24,10 +24,7 @@ import { reservationKeys } from '../../lib/queryKeys';
  * Retrieves reservations for a trip.
  * Supports search, type filtering, and sorting.
  */
-export function useReservations(
-  tripId: string | undefined,
-  filters: ReservationFilters = {},
-) {
+export function useReservations(tripId: string | undefined, filters: ReservationFilters = {}) {
   return useQuery({
     queryKey: reservationKeys.list(tripId ?? '', filters),
 

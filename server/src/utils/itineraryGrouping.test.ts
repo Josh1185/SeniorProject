@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 import { groupEventsByDay } from './itineraryGrouping';
 
@@ -15,11 +14,7 @@ describe('groupEventsByDay', () => {
       },
     ];
 
-    const result = groupEventsByDay(
-      '2026-11-12',
-      '2026-11-15',
-      events,
-    );
+    const result = groupEventsByDay('2026-11-12', '2026-11-15', events);
 
     expect(result.map((day) => day.date)).toEqual([
       '2026-11-12',
@@ -28,13 +23,9 @@ describe('groupEventsByDay', () => {
       '2026-11-15',
     ]);
 
-    expect(result[0]!.events.map((event) => event.title)).toEqual([
-      'Museum',
-    ]);
+    expect(result[0]!.events.map((event) => event.title)).toEqual(['Museum']);
     expect(result[1]!.events).toEqual([]);
-    expect(result[2]!.events.map((event) => event.title)).toEqual([
-      'Dinner',
-    ]);
+    expect(result[2]!.events.map((event) => event.title)).toEqual(['Dinner']);
     expect(result[3]!.events).toEqual([]);
   });
 
@@ -54,26 +45,14 @@ describe('groupEventsByDay', () => {
       },
     ];
 
-    const result = groupEventsByDay(
-      '2026-11-12',
-      '2026-11-12',
-      events,
-    );
+    const result = groupEventsByDay('2026-11-12', '2026-11-12', events);
 
     expect(result).toHaveLength(1);
-    expect(result[0]!.events.map((event) => event.title)).toEqual([
-      'Breakfast',
-      'Lunch',
-      'Dinner',
-    ]);
+    expect(result[0]!.events.map((event) => event.title)).toEqual(['Breakfast', 'Lunch', 'Dinner']);
   });
 
   it('returns an empty list when the trip range is empty', () => {
-    const result = groupEventsByDay(
-      '2026-11-15',
-      '2026-11-12',
-      [],
-    );
+    const result = groupEventsByDay('2026-11-15', '2026-11-12', []);
 
     expect(result).toEqual([]);
   });

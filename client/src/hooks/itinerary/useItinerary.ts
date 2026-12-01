@@ -1,4 +1,3 @@
-
 import { useQuery } from '@tanstack/react-query';
 
 import { fetchItinerary } from '../../services/itineraryService';

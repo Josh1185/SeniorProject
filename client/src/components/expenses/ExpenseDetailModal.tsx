@@ -12,11 +12,7 @@
  */
 
 // -------------------- Type imports --------------------
-import type {
-  ExpenseDetail,
-  ExpenseListItem,
-  ExpenseParticipantSummary,
-} from '../../types/api';
+import type { ExpenseDetail, ExpenseListItem, ExpenseParticipantSummary } from '../../types/api';
 
 // -------------------- Module and lib imports --------------------
 import { useEffect } from 'react';
@@ -166,9 +162,7 @@ export function ExpenseDetailModal({
       <DetailField label="Paid by">{data?.paidBy.displayName}</DetailField>
 
       <DetailField label="Amount">
-        <span className="tabular-nums">
-          {data ? formatCents(data.amountCents) : null}
-        </span>
+        <span className="tabular-nums">{data ? formatCents(data.amountCents) : null}</span>
       </DetailField>
 
       <DetailField label="Date">{data ? formatDate(data.expenseDate) : null}</DetailField>
@@ -179,9 +173,7 @@ export function ExpenseDetailModal({
           lands they appear on their own with no change here. */}
       {data?.activity && <DetailField label="Activity">{data.activity.name}</DetailField>}
 
-      {data?.reservation && (
-        <DetailField label="Reservation">{data.reservation.name}</DetailField>
-      )}
+      {data?.reservation && <DetailField label="Reservation">{data.reservation.name}</DetailField>}
 
       <DetailField label="Description" full>
         {data?.description}

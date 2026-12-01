@@ -8,11 +8,7 @@
 
 // -------------------- Type imports --------------------
 
-import type {
-  ReservationDetail,
-  ReservationListItem,
-  ReservationType,
-} from '../../types/api';
+import type { ReservationDetail, ReservationListItem, ReservationType } from '../../types/api';
 
 // -------------------- Component imports --------------------
 
@@ -81,10 +77,7 @@ export function ReservationDetailModal({
 }: ReservationDetailModalProps) {
   // ----- 1. Fetch full reservation details -----
 
-  const detailQuery = useReservation(
-    tripId,
-    reservation?.id,
-  );
+  const detailQuery = useReservation(tripId, reservation?.id);
 
   const detail = detailQuery.data?.reservation;
 
@@ -95,17 +88,17 @@ export function ReservationDetailModal({
       <button
         type="button"
         onClick={() => onEdit(detail)}
-        className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 hover:bg-ink-100"
+        className="cursor-pointer rounded-md border border-ink-300 px-4 py-2 text-sm font-medium text-ink-900 duration-150 hover:bg-ink-100"
       >
-        Edit Reservation
+        Edit
       </button>
 
       <button
         type="button"
         onClick={() => onDelete(detail)}
-        className="cursor-pointer rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+        className="cursor-pointer rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 duration-150 hover:bg-red-50"
       >
-        Delete Reservation
+        Delete
       </button>
     </>
   ) : undefined;
@@ -123,32 +116,20 @@ export function ReservationDetailModal({
     >
       {detail && (
         <>
-          <DetailField label="Reservation Type">
-            {formatReservationType(detail.type)}
-          </DetailField>
+          <DetailField label="Reservation Type">{formatReservationType(detail.type)}</DetailField>
 
-          <DetailField label="Confirmation Number">
-            {detail.confirmationNumber}
-          </DetailField>
+          <DetailField label="Confirmation Number">{detail.confirmationNumber}</DetailField>
 
           {/* Provider is not yet stored by the backend. */}
-          <DetailField label="Provider">
-            Not recorded
-          </DetailField>
+          <DetailField label="Provider">Not recorded</DetailField>
 
           <DetailField label="Cost">
-            {detail.costCents === null
-              ? null
-              : formatCents(detail.costCents)}
+            {detail.costCents === null ? null : formatCents(detail.costCents)}
           </DetailField>
 
-          <DetailField label="Start Date/Time">
-            {formatDateTime(detail.startDateTime)}
-          </DetailField>
+          <DetailField label="Start Date/Time">{formatDateTime(detail.startDateTime)}</DetailField>
 
-          <DetailField label="End Date/Time">
-            {formatDateTime(detail.endDateTime)}
-          </DetailField>
+          <DetailField label="End Date/Time">{formatDateTime(detail.endDateTime)}</DetailField>
 
           <DetailField label="Location" full>
             {detail.locationName}

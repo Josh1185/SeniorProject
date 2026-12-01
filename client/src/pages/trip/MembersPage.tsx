@@ -1,4 +1,3 @@
-
 /**
  * FILE: MembersPage.tsx
  * DESCRIPTION: Displays the trip member roster, member details,
@@ -9,6 +8,8 @@
  * #112 - M3 Members: List Page (Sprint 2)
  * #113 - M4 Members: Member Detail Modal (Sprint 2)
  * #114 - M5 Members: Role Change, Remove, Leave UI (Sprint 2)
+ *
+ * LAST UPDATED: 2026-11-30 - Match the expense list's hover treatment (Josh Iehle)
  */
 
 // -------------------- Type Imports --------------------
@@ -35,29 +36,20 @@ import type { TripInvitation } from '../../types/api';
 
 import { Avatar } from '../../components/Avatar';
 import { DataList } from '../../components/list/DataList';
-import {
-  DetailModal,
-  DetailField,
-} from '../../components/DetailModal';
+import { DetailModal, DetailField } from '../../components/DetailModal';
 
 // -------------------- Internal Components --------------------
 
 /**
  * Displays a member's role.
  */
-function MemberRoleBadge({
-  role,
-}: {
-  role: TripMemberSummary['role'];
-}) {
+function MemberRoleBadge({ role }: { role: TripMemberSummary['role'] }) {
   const isOwner = role === 'OWNER';
 
   return (
     <span
       className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
-        isOwner
-          ? 'bg-ink-200 text-ink-900'
-          : 'bg-ink-100 text-ink-700'
+        isOwner ? 'bg-ink-200 text-ink-900' : 'bg-ink-100 text-ink-700'
       }`}
     >
       {isOwner ? 'Owner' : 'Member'}
@@ -67,29 +59,23 @@ function MemberRoleBadge({
 
 /**
  * Mobile card for an individual trip member.
+ *
+ * group-hover rather than hover: the clickable element is the <li> DataList
+ * wraps this in, so the fill follows the row. Same reasoning as the activity
+ * and reservation cards.
  */
-function MemberCard({
-  member,
-}: {
-  member: TripMemberSummary;
-}) {
+function MemberCard({ member }: { member: TripMemberSummary }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-ink-300 bg-white p-4">
+    <div className="flex items-center justify-between gap-3 rounded-lg border border-ink-300 p-4 duration-150 group-hover:bg-ink-100">
       <div className="flex min-w-0 items-center gap-3">
-        <Avatar
-          displayName={member.user.displayName}
-          avatarUrl={member.user.avatarUrl}
-          size="md"
-        />
+        <Avatar displayName={member.user.displayName} avatarUrl={member.user.avatarUrl} size="md" />
 
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-ink-900">
+          <p className="truncate text-sm font-medium text-ink-900 duration-150 group-hover:text-brand-600">
             {member.user.displayName}
           </p>
 
-          <p className="mt-1 text-xs text-ink-700">
-            Joined {formatDate(member.joinedAt)}
-          </p>
+          <p className="mt-1 text-xs text-ink-700">Joined {formatDate(member.joinedAt)}</p>
         </div>
       </div>
 
@@ -105,13 +91,11 @@ const MEMBER_COLUMNS: Column<TripMemberSummary>[] = [
     header: 'Member',
     cell: (member) => (
       <div className="flex items-center gap-3">
-        <Avatar
-          displayName={member.user.displayName}
-          avatarUrl={member.user.avatarUrl}
-          size="sm"
-        />
+        <Avatar displayName={member.user.displayName} avatarUrl={member.user.avatarUrl} size="sm" />
 
-        <span className="font-medium text-ink-900">
+        {/* The row's title, so it takes the hover highlight from the row.
+            See the `group` note in DataList. */}
+        <span className="font-medium text-ink-900 duration-150 group-hover:text-brand-600">
           {member.user.displayName}
         </span>
       </div>
@@ -119,9 +103,7 @@ const MEMBER_COLUMNS: Column<TripMemberSummary>[] = [
   },
   {
     header: 'Role',
-    cell: (member) => (
-      <MemberRoleBadge role={member.role} />
-    ),
+    cell: (member) => <MemberRoleBadge role={member.role} />,
   },
   {
     header: 'Date Joined',
@@ -148,8 +130,7 @@ export function MembersPage() {
   const leaveTrip = useLeaveTrip(tripId ?? '');
 
   // Track selected member for detail modal.
-  const [selectedMember, setSelectedMember] =
-    useState<TripMemberSummary | null>(null);
+  const [selectedMember, setSelectedMember] = useState<TripMemberSummary | null>(null);
 
   // Track action errors.
   const [actionError, setActionError] = useState<string | null>(null);
@@ -165,9 +146,7 @@ export function MembersPage() {
   if (trip.isLoading) {
     return (
       <div className="rounded-lg border border-ink-300 p-8 text-center">
-        <p className="text-sm text-ink-700">
-          Loading trip members...
-        </p>
+        <p className="text-sm text-ink-700">Loading trip members...</p>
       </div>
     );
   }
@@ -176,14 +155,10 @@ export function MembersPage() {
   if (trip.isError) {
     return (
       <div className="rounded-lg border border-red-200 bg-red-50 p-5">
-        <h2 className="font-semibold text-red-700">
-          Unable to load trip members
-        </h2>
+        <h2 className="font-semibold text-red-700">Unable to load trip members</h2>
 
         <p className="mt-2 text-sm text-red-700">
-          {trip.error instanceof Error
-            ? trip.error.message
-            : 'An unexpected error occurred.'}
+          {trip.error instanceof Error ? trip.error.message : 'An unexpected error occurred.'}
         </p>
 
         <Link
@@ -200,9 +175,7 @@ export function MembersPage() {
   if (!trip.data) {
     return (
       <div className="rounded-lg border border-ink-300 p-8 text-center">
-        <p className="text-sm text-ink-700">
-          Trip information could not be found.
-        </p>
+        <p className="text-sm text-ink-700">Trip information could not be found.</p>
       </div>
     );
   }
@@ -215,13 +188,10 @@ export function MembersPage() {
   const isCurrentUserOwner = yourRole === 'OWNER';
 
   // Count trip owners.
-  const ownerCount = members.filter(
-    (member) => member.role === 'OWNER',
-  ).length;
+  const ownerCount = members.filter((member) => member.role === 'OWNER').length;
 
   // Determine whether the selected member is the only owner.
-  const isLastOwner =
-    selectedMember?.role === 'OWNER' && ownerCount === 1;
+  const isLastOwner = selectedMember?.role === 'OWNER' && ownerCount === 1;
 
   // -------------------- Change Member Role --------------------
 
@@ -240,11 +210,7 @@ export function MembersPage() {
           setSelectedMember(response.member);
         },
         onError: (error) => {
-          setActionError(
-            error instanceof Error
-              ? error.message
-              : 'Unable to change member role.',
-          );
+          setActionError(error instanceof Error ? error.message : 'Unable to change member role.');
         },
       },
     );
@@ -268,11 +234,7 @@ export function MembersPage() {
         setSelectedMember(null);
       },
       onError: (error) => {
-        setActionError(
-          error instanceof Error
-            ? error.message
-            : 'Unable to remove this member.',
-        );
+        setActionError(error instanceof Error ? error.message : 'Unable to remove this member.');
       },
     });
   }
@@ -282,9 +244,7 @@ export function MembersPage() {
   function handleLeaveTrip() {
     if (!tripId) return;
 
-    const confirmed = window.confirm(
-      `Are you sure you want to leave "${tripData.name}"?`,
-    );
+    const confirmed = window.confirm(`Are you sure you want to leave "${tripData.name}"?`);
 
     if (!confirmed) return;
 
@@ -295,31 +255,24 @@ export function MembersPage() {
         navigate('/dashboard');
       },
       onError: (error) => {
-        setActionError(
-          error instanceof Error
-            ? error.message
-            : 'Unable to leave this trip.',
-        );
+        setActionError(error instanceof Error ? error.message : 'Unable to leave this trip.');
       },
     });
   }
 
   return (
     <div className="space-y-5">
-
       {/* Page Heading */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-ink-900">
-            Trip Members
-          </h1>
+          <h1 className="text-2xl font-semibold text-ink-900">Trip Members</h1>
 
           <p className="mt-1 text-sm text-ink-700">
             View everyone participating in {tripData.name}.
           </p>
         </div>
 
-        <div className='flex gap-2'>
+        <div className="flex gap-2">
           {isCurrentUserOwner && (
             <button
               type="button"
@@ -335,12 +288,11 @@ export function MembersPage() {
             type="button"
             onClick={handleLeaveTrip}
             disabled={leaveTrip.isPending}
-            className="cursor-pointer rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 duration-150 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {leaveTrip.isPending ? 'Leaving...' : 'Leave Trip'}
           </button>
         </div>
-
       </div>
 
       {/* Action Error Message */}
@@ -355,46 +307,32 @@ export function MembersPage() {
 
       {/* Member Count */}
       <div className="rounded-lg border border-ink-300 bg-ink-50 p-4">
-        <p className="text-sm font-medium text-ink-700">
-          Total Members
-        </p>
+        <p className="text-sm font-medium text-ink-700">Total Members</p>
 
-        <p className="mt-1 text-2xl font-semibold text-ink-900">
-          {members.length}
-        </p>
+        <p className="mt-1 text-2xl font-semibold text-ink-900">{members.length}</p>
       </div>
 
       {/* Empty State */}
       {members.length === 0 ? (
         <div className="rounded-lg border border-dashed border-ink-300 p-12 text-center">
-          <h2 className="text-lg font-semibold text-ink-900">
-            No members yet
-          </h2>
+          <h2 className="text-lg font-semibold text-ink-900">No members yet</h2>
 
-          <p className="mt-1 text-sm text-ink-700">
-            There are currently no members in this trip.
-          </p>
+          <p className="mt-1 text-sm text-ink-700">There are currently no members in this trip.</p>
         </div>
       ) : (
         /* Member Roster */
         <section className="rounded-lg border border-ink-300 bg-ink-50 p-4 sm:p-5">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-ink-900">
-              Member Roster
-            </h2>
+            <h2 className="text-lg font-semibold text-ink-900">Member Roster</h2>
 
-            <p className="mt-1 text-sm text-ink-700">
-              Select a member to view their details.
-            </p>
+            <p className="mt-1 text-sm text-ink-700">Select a member to view their details.</p>
           </div>
 
           <DataList
             items={members}
             getKey={(member) => member.user.id}
             columns={MEMBER_COLUMNS}
-            renderCard={(member) => (
-              <MemberCard member={member} />
-            )}
+            renderCard={(member) => <MemberCard member={member} />}
             onItemClick={setSelectedMember}
           />
         </section>
@@ -404,9 +342,7 @@ export function MembersPage() {
         <section className="rounded-lg border border-ink-300 bg-ink-50 p-4 sm:p-5">
           <div className="mb-4">
             <h2 className="text-lg font-semibold text-ink-900">Invitations</h2>
-            <p className="mt-1 text-sm text-ink-700">
-              Invitations you have sent for this trip.
-            </p>
+            <p className="mt-1 text-sm text-ink-700">Invitations you have sent for this trip.</p>
           </div>
 
           {invitations.isLoading && <p className="text-sm text-ink-700">Loading invitations…</p>}
@@ -460,9 +396,7 @@ export function MembersPage() {
                   size="lg"
                 />
 
-                <span>
-                  {selectedMember.user.displayName}
-                </span>
+                <span>{selectedMember.user.displayName}</span>
               </div>
             </DetailField>
 
@@ -470,9 +404,7 @@ export function MembersPage() {
               <MemberRoleBadge role={selectedMember.role} />
             </DetailField>
 
-            <DetailField label="Date Joined">
-              {formatDate(selectedMember.joinedAt)}
-            </DetailField>
+            <DetailField label="Date Joined">{formatDate(selectedMember.joinedAt)}</DetailField>
 
             {/* M5: Owner Management Controls */}
             {isCurrentUserOwner && !isLastOwner && (
@@ -480,22 +412,16 @@ export function MembersPage() {
                 <DetailField label="Change Role" full>
                   <select
                     value={selectedMember.role}
-                    onChange={(event) =>
-                      handleRoleChange(
-                        event.target.value as TripRole,
-                      )
-                    }
+                    onChange={(event) => handleRoleChange(event.target.value as TripRole)}
                     disabled={changeRole.isPending}
-                    className="cursor-pointer w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900 disabled:opacity-50"
+                    className="w-full cursor-pointer rounded-lg border border-ink-300 bg-ink-50 px-3 py-2 text-sm text-ink-900 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <option value="MEMBER">Member</option>
                     <option value="OWNER">Owner</option>
                   </select>
 
                   {changeRole.isPending && (
-                    <p className="mt-1 text-xs text-ink-700">
-                      Updating role...
-                    </p>
+                    <p className="mt-1 text-xs text-ink-700">Updating role...</p>
                   )}
                 </DetailField>
 
@@ -504,11 +430,9 @@ export function MembersPage() {
                     type="button"
                     onClick={handleRemoveMember}
                     disabled={removeMember.isPending}
-                    className="cursor-pointer rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 duration-150 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {removeMember.isPending
-                      ? 'Removing...'
-                      : 'Remove Member'}
+                    {removeMember.isPending ? 'Removing...' : 'Remove Member'}
                   </button>
                 </DetailField>
               </>
@@ -517,23 +441,20 @@ export function MembersPage() {
             {/* Last Owner Protection */}
             {isLastOwner && (
               <p className="text-sm text-ink-700">
-                This member is the only owner of this trip.
-                Their role cannot be changed and they cannot
-                be removed.
+                This member is the only owner of this trip. Their role cannot be changed and they
+                cannot be removed.
               </p>
             )}
 
             {/* Non-owner Information */}
             {!isCurrentUserOwner && (
               <p className="text-sm text-ink-700">
-                Only trip owners can change member roles or
-                remove members.
+                Only trip owners can change member roles or remove members.
               </p>
             )}
           </>
         )}
       </DetailModal>
-
     </div>
   );
 }

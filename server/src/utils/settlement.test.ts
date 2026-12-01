@@ -35,11 +35,17 @@ function balance(userId: string, balanceCents: number): MemberBalance {
 }
 
 /** Applies settlements to balances and returns what is left. */
-function applySettlements(balances: MemberBalance[], settlements: ReturnType<typeof settleBalances>) {
+function applySettlements(
+  balances: MemberBalance[],
+  settlements: ReturnType<typeof settleBalances>,
+) {
   const after = new Map(balances.map((b) => [b.userId, b.balanceCents]));
 
   for (const settlement of settlements) {
-    after.set(settlement.fromUserId, (after.get(settlement.fromUserId) ?? 0) + settlement.amountCents);
+    after.set(
+      settlement.fromUserId,
+      (after.get(settlement.fromUserId) ?? 0) + settlement.amountCents,
+    );
     after.set(settlement.toUserId, (after.get(settlement.toUserId) ?? 0) - settlement.amountCents);
   }
 

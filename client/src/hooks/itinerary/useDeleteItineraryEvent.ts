@@ -17,10 +17,7 @@ import { deleteItineraryEvent } from '../../services/itineraryService';
 
 // -------------------- Hook --------------------
 
-export function useDeleteItineraryEvent(
-  tripId: string,
-  itineraryEventId: string,
-) {
+export function useDeleteItineraryEvent(tripId: string, itineraryEventId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
