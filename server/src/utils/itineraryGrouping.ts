@@ -1,4 +1,3 @@
-
 export interface ItineraryDay<T> {
   date: string;
   events: T[];
@@ -20,17 +19,11 @@ export function groupEventsByDay<T extends ScheduledEvent>(
 ): ItineraryDay<T>[] {
   const days: ItineraryDay<T>[] = [];
 
-  for (
-    let date = startDate;
-    date <= endDate;
-    date = nextDate(date)
-  ) {
+  for (let date = startDate; date <= endDate; date = nextDate(date)) {
     days.push({ date, events: [] });
   }
 
-  const daysByDate = new Map(
-    days.map((day) => [day.date, day]),
-  );
+  const daysByDate = new Map(days.map((day) => [day.date, day]));
 
   for (const event of events) {
     const eventDate = event.startDateTime.toISOString().slice(0, 10);
@@ -42,10 +35,7 @@ export function groupEventsByDay<T extends ScheduledEvent>(
   }
 
   for (const day of days) {
-    day.events.sort(
-      (a, b) =>
-        a.startDateTime.getTime() - b.startDateTime.getTime(),
-    );
+    day.events.sort((a, b) => a.startDateTime.getTime() - b.startDateTime.getTime());
   }
 
   return days;

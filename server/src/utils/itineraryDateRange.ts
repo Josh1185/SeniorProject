@@ -1,4 +1,3 @@
-
 /**
  * FILE: itineraryDateRange.ts
  * DESCRIPTION: Validates itinerary event dates against a trip's date range

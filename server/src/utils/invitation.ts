@@ -6,7 +6,7 @@
  */
 
 // -------------------- Type imports --------------------
-import type { InvitationStatus } from "../generated/prisma/enums";
+import type { InvitationStatus } from '../generated/prisma/enums';
 
 // -------------------- Constants --------------------
 

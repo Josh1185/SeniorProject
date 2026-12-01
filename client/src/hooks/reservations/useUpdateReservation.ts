@@ -12,15 +12,11 @@ import { updateReservation } from '../../services/reservationService';
 
 import type { UpdateReservationBody } from '../../types/api';
 
-export function useUpdateReservation(
-  tripId: string,
-  reservationId: string,
-) {
+export function useUpdateReservation(tripId: string, reservationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (body: UpdateReservationBody) =>
-      updateReservation(tripId, reservationId, body),
+    mutationFn: (body: UpdateReservationBody) => updateReservation(tripId, reservationId, body),
 
     onSuccess: () => {
       void queryClient.invalidateQueries({

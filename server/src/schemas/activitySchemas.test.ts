@@ -1,4 +1,3 @@
-
 /**
  * FILE: activitySchemas.test.ts
  * DESCRIPTION: Unit tests for activity validation schemas.

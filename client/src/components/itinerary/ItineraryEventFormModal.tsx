@@ -88,9 +88,7 @@ function toIsoDateTime(value: string): string {
 
 // -------------------- Form helpers --------------------
 
-function getInitialValues(
-  event?: ItineraryEventDetail,
-): ItineraryEventFormValues {
+function getInitialValues(event?: ItineraryEventDetail): ItineraryEventFormValues {
   return {
     title: event?.title ?? '',
     description: event?.description ?? '',
@@ -101,9 +99,7 @@ function getInitialValues(
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : 'Something went wrong. Please try again.';
+  return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 }
 
 // -------------------- Component --------------------
@@ -117,34 +113,24 @@ export function ItineraryEventFormModal({
   onClose,
 }: ItineraryEventFormModalProps) {
   const createMutation = useCreateItineraryEvent(tripId ?? '');
-  const updateMutation = useUpdateItineraryEvent(
-    tripId ?? '',
-    event?.id ?? '',
-  );
+  const updateMutation = useUpdateItineraryEvent(tripId ?? '', event?.id ?? '');
 
   const isEdit = Boolean(event);
-  const [linkType, setLinkType] = useState<
-  'none' | 'activity' | 'reservation'
->(() =>
-  event?.activityId
-    ? 'activity'
-    : event?.reservationId
-      ? 'reservation'
-      : 'none',
-);
+  const [linkType, setLinkType] = useState<'none' | 'activity' | 'reservation'>(() =>
+    event?.activityId ? 'activity' : event?.reservationId ? 'reservation' : 'none',
+  );
 
-const [linkedRecordId, setLinkedRecordId] = useState(
-  () => event?.activityId ?? event?.reservationId ?? '',
-);
+  const [linkedRecordId, setLinkedRecordId] = useState(
+    () => event?.activityId ?? event?.reservationId ?? '',
+  );
 
-// Keep the selection synchronized if a different event is opened.
+  // Keep the selection synchronized if a different event is opened.
 
+  const activitiesQuery = useActivities(tripId);
+  const reservationsQuery = useReservations(tripId);
 
-const activitiesQuery = useActivities(tripId);
-const reservationsQuery = useReservations(tripId);
-
-const activities = activitiesQuery.data?.activities ?? [];
-const reservations = reservationsQuery.data?.reservations ?? [];
+  const activities = activitiesQuery.data?.activities ?? [];
+  const reservations = reservationsQuery.data?.reservations ?? [];
   const [location, setLocation] = useState<LocationValue>(() => ({
     ...emptyLocation,
     label: event?.locationAddress ?? '',
@@ -172,32 +158,24 @@ const reservations = reservationsQuery.data?.reservations ?? [];
       }
 
       // The datetime-local format is sortable as a string.
-      if (
-        values.startDateTime &&
-        values.endDateTime &&
-        values.endDateTime < values.startDateTime
-      ) {
-        fieldErrors.endDateTime =
-          'End date and time cannot be before the start.';
+      if (values.startDateTime && values.endDateTime && values.endDateTime < values.startDateTime) {
+        fieldErrors.endDateTime = 'End date and time cannot be before the start.';
       }
 
       // Events must fall within the trip's inclusive date range.
       if (
         values.startDateTime &&
         (values.startDateTime.slice(0, 10) < startDate ||
-        values.startDateTime.slice(0, 10) > endDate)
+          values.startDateTime.slice(0, 10) > endDate)
       ) {
-        fieldErrors.startDateTime =
-        'The event must fall within the trip dates.';
+        fieldErrors.startDateTime = 'The event must fall within the trip dates.';
       }
 
       if (
         values.endDateTime &&
-        (values.endDateTime.slice(0, 10) < startDate ||
-        values.endDateTime.slice(0, 10) > endDate)
+        (values.endDateTime.slice(0, 10) < startDate || values.endDateTime.slice(0, 10) > endDate)
       ) {
-      fieldErrors.endDateTime =
-      'The event must fall within the trip dates.';
+        fieldErrors.endDateTime = 'The event must fall within the trip dates.';
       }
 
       if (Object.keys(fieldErrors).length > 0) {
@@ -217,9 +195,7 @@ const reservations = reservationsQuery.data?.reservations ?? [];
           title: values.title,
           description: values.description || null,
           startDateTime: toIsoDateTime(values.startDateTime),
-          endDateTime: values.endDateTime
-            ? toIsoDateTime(values.endDateTime)
-            : null,
+          endDateTime: values.endDateTime ? toIsoDateTime(values.endDateTime) : null,
           locationName: values.locationName || null,
           locationAddress: location.label.trim() || null,
           latitude: location.latitude,
@@ -287,8 +263,8 @@ const reservations = reservationsQuery.data?.reservations ?? [];
           mode="datetime"
           min={
             state.values.startDateTime
-            ? `${state.values.startDateTime.slice(0, 10)}T00:00`
-            : undefined
+              ? `${state.values.startDateTime.slice(0, 10)}T00:00`
+              : undefined
           }
           defaultValue={state.values.endDateTime}
           error={state.fieldErrors?.endDateTime}
@@ -301,10 +277,7 @@ const reservations = reservationsQuery.data?.reservations ?? [];
               id={id}
               value={linkType}
               onChange={(event) => {
-                const nextType = event.target.value as
-                  | 'none'
-                  | 'activity'
-                  | 'reservation';
+                const nextType = event.target.value as 'none' | 'activity' | 'reservation';
 
                 setLinkType(nextType);
                 setLinkedRecordId('');
@@ -402,11 +375,7 @@ const reservations = reservationsQuery.data?.reservations ?? [];
             disabled={isPending || !tripId}
             className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white duration-150 hover:bg-brand-700 disabled:opacity-50"
           >
-            {isPending
-              ? 'Saving...'
-              : isEdit
-                ? 'Save Changes'
-                : 'Create Event'}
+            {isPending ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Event'}
           </button>
         </div>
       </form>

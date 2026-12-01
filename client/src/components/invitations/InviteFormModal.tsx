@@ -167,8 +167,8 @@ export function InviteFormModal({ open, onClose, tripId, tripName }: InviteFormM
         // ---------- Step 2: the link ----------
         <div className="space-y-4">
           <p className="text-sm text-ink-900">
-            Send this link to <span className="font-medium">{created.email}</span>. Anyone who
-            opens it can join <span className="font-medium">{tripName}</span>.
+            Send this link to <span className="font-medium">{created.email}</span>. Anyone who opens
+            it can join <span className="font-medium">{tripName}</span>.
           </p>
 
           <CopyableLink url={buildInviteUrl(created.token)} />

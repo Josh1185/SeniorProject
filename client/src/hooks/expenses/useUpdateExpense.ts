@@ -30,7 +30,7 @@ export function useUpdateExpense(tripId: string, expenseId: string) {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: expenseKeys.detail(tripId, expenseId) });
       void queryClient.invalidateQueries({ queryKey: expenseKeys.lists(tripId) });
-      void queryClient.invalidateQueries({ queryKey: expenseKeys.balances(tripId) })
+      void queryClient.invalidateQueries({ queryKey: expenseKeys.balances(tripId) });
     },
   });
 }

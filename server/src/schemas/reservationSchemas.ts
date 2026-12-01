@@ -14,8 +14,7 @@ import { z } from 'zod';
 /**
  * Treats an empty query parameter as absent.
  */
-const emptyToUndefined = (value: unknown) =>
-  value === '' ? undefined : value;
+const emptyToUndefined = (value: unknown) => (value === '' ? undefined : value);
 
 /**
  * Maximum value supported by PostgreSQL's Int type.
@@ -33,70 +32,28 @@ const MAX_COST_CENTS = 2_147_483_647;
  */
 const reservationFields = z.object({
   // Reservation category
-  type: z.enum([
-    'FLIGHT',
-    'HOTEL',
-    'RENTAL_CAR',
-    'RESTAURANT',
-    'ATTRACTION',
-    'OTHER',
-  ]),
+  type: z.enum(['FLIGHT', 'HOTEL', 'RENTAL_CAR', 'RESTAURANT', 'ATTRACTION', 'OTHER']),
 
   // Reservation name
-  name: z
-    .string()
-    .trim()
-    .min(1, 'Name is required')
-    .max(200),
+  name: z.string().trim().min(1, 'Name is required').max(200),
 
   // Optional booking confirmation number
-  confirmationNumber: z
-    .string()
-    .trim()
-    .max(200)
-    .nullable()
-    .optional(),
+  confirmationNumber: z.string().trim().max(200).nullable().optional(),
 
   // Optional reservation start and end times
-  startDateTime: z
-    .iso.datetime({ offset: true })
-    .nullable()
-    .optional(),
+  startDateTime: z.iso.datetime({ offset: true }).nullable().optional(),
 
-  endDateTime: z
-    .iso.datetime({ offset: true })
-    .nullable()
-    .optional(),
+  endDateTime: z.iso.datetime({ offset: true }).nullable().optional(),
 
   // Optional location details
-  locationName: z
-    .string()
-    .trim()
-    .max(200)
-    .nullable()
-    .optional(),
+  locationName: z.string().trim().max(200).nullable().optional(),
 
-  locationAddress: z
-    .string()
-    .trim()
-    .max(500)
-    .nullable()
-    .optional(),
+  locationAddress: z.string().trim().max(500).nullable().optional(),
 
   // Optional geographical coordinates
-  latitude: z
-    .number()
-    .min(-90)
-    .max(90)
-    .nullable()
-    .optional(),
+  latitude: z.number().min(-90).max(90).nullable().optional(),
 
-  longitude: z
-    .number()
-    .min(-180)
-    .max(180)
-    .nullable()
-    .optional(),
+  longitude: z.number().min(-180).max(180).nullable().optional(),
 
   // Optional reservation cost in cents
   costCents: z
@@ -108,12 +65,7 @@ const reservationFields = z.object({
     .optional(),
 
   // Optional reservation notes
-  notes: z
-    .string()
-    .trim()
-    .max(2000)
-    .nullable()
-    .optional(),
+  notes: z.string().trim().max(2000).nullable().optional(),
 });
 
 // -------------------- Create Schema --------------------
@@ -126,8 +78,7 @@ const reservationFields = z.object({
  */
 export const createReservationSchema = reservationFields;
 
-export type CreateReservationInput =
-  z.infer<typeof createReservationSchema>;
+export type CreateReservationInput = z.infer<typeof createReservationSchema>;
 
 // -------------------- Update Schema --------------------
 
@@ -145,8 +96,7 @@ export const updateReservationSchema = reservationFields
     message: 'Provide at least one field to update',
   });
 
-export type UpdateReservationInput =
-  z.infer<typeof updateReservationSchema>;
+export type UpdateReservationInput = z.infer<typeof updateReservationSchema>;
 
 // -------------------- List Query Schema --------------------
 
@@ -165,14 +115,7 @@ export const listReservationsQuerySchema = z.object({
 
   type: z.preprocess(
     emptyToUndefined,
-    z.enum([
-      'FLIGHT',
-      'HOTEL',
-      'RENTAL_CAR',
-      'RESTAURANT',
-      'ATTRACTION',
-      'OTHER',
-    ]).optional(),
+    z.enum(['FLIGHT', 'HOTEL', 'RENTAL_CAR', 'RESTAURANT', 'ATTRACTION', 'OTHER']).optional(),
   ),
 
   sort: z.preprocess(
@@ -180,11 +123,7 @@ export const listReservationsQuerySchema = z.object({
     z.enum(['name', 'startDateTime', 'createdAt']).default('startDateTime'),
   ),
 
-  order: z.preprocess(
-    emptyToUndefined,
-    z.enum(['asc', 'desc']).default('asc'),
-  ),
+  order: z.preprocess(emptyToUndefined, z.enum(['asc', 'desc']).default('asc')),
 });
 
-export type ListReservationsQuery =
-  z.infer<typeof listReservationsQuerySchema>;
+export type ListReservationsQuery = z.infer<typeof listReservationsQuerySchema>;

@@ -51,16 +51,9 @@ export function ItineraryEventDetailModal({
 }: ItineraryEventDetailModalProps) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
-  const {
-    data,
-    isLoading,
-    error,
-  } = useItineraryEvent(tripId, itineraryEventId);
+  const { data, isLoading, error } = useItineraryEvent(tripId, itineraryEventId);
 
-  const deleteMutation = useDeleteItineraryEvent(
-    tripId ?? '',
-    itineraryEventId ?? '',
-  );
+  const deleteMutation = useDeleteItineraryEvent(tripId ?? '', itineraryEventId ?? '');
 
   const event = data?.itineraryEvent;
 
@@ -75,9 +68,7 @@ export function ItineraryEventDetailModal({
   }
 
   const deleteError =
-    deleteMutation.error instanceof Error
-      ? deleteMutation.error.message
-      : undefined;
+    deleteMutation.error instanceof Error ? deleteMutation.error.message : undefined;
 
   return (
     <>
@@ -113,7 +104,7 @@ export function ItineraryEventDetailModal({
         }
       >
         <DetailField label="Title">{event?.title}</DetailField>
-                <DetailField label="Linked to">
+        <DetailField label="Linked to">
           {event?.activity
             ? `Activity: ${event.activity.name}`
             : event?.reservation

@@ -84,7 +84,7 @@ export function createApp() {
   app.use('/api/trips/:tripId/reservations', requireAuth, requireTripRole(), reservationRouter);
 
   // Owner-facing. Mounted UNDER the trip, with the guard on the mount because
-    // all three routes are owner-only.
+  // all three routes are owner-only.
   app.use(
     '/api/trips/:tripId/invitations',
     requireAuth,

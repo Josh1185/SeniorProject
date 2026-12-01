@@ -1,4 +1,3 @@
-
 /**
  * FILE: tripService.ts
  * DESCRIPTION: Every network call the trip module makes, in one place.
@@ -86,10 +85,7 @@ export function createTrip(body: CreateTripBody): Promise<TripDetailResponse> {
 }
 
 /** PATCH /api/trips/:tripId */
-export function updateTrip(
-  tripId: string,
-  body: UpdateTripBody,
-): Promise<TripDetailResponse> {
+export function updateTrip(tripId: string, body: UpdateTripBody): Promise<TripDetailResponse> {
   return patch<TripDetailResponse>(`/trips/${tripId}`, body);
 }
 
@@ -114,20 +110,14 @@ export function changeTripMemberRole(
   userId: string,
   role: TripRole,
 ): Promise<MemberResponse> {
-  return patch<MemberResponse>(
-    `/trips/${tripId}/members/${userId}`,
-    { role },
-  );
+  return patch<MemberResponse>(`/trips/${tripId}/members/${userId}`, { role });
 }
 
 /**
  * DELETE /api/trips/:tripId/members/:userId
  * Removes a member from a trip.
  */
-export function removeTripMember(
-  tripId: string,
-  userId: string,
-): Promise<void> {
+export function removeTripMember(tripId: string, userId: string): Promise<void> {
   return del(`/trips/${tripId}/members/${userId}`);
 }
 
@@ -135,8 +125,6 @@ export function removeTripMember(
  * DELETE /api/trips/:tripId/members/me
  * Removes the currently signed-in user from a trip.
  */
-export function leaveTrip(
-  tripId: string,
-): Promise<void> {
+export function leaveTrip(tripId: string): Promise<void> {
   return del(`/trips/${tripId}/members/me`);
 }

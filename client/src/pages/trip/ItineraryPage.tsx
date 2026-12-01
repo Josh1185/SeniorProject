@@ -27,9 +27,7 @@ export function ItineraryPage() {
   if (itinerary.error) {
     return (
       <div className="rounded-lg border border-red-200 bg-red-50 p-5">
-        <p className="text-sm text-red-700">
-          {(itinerary.error as Error).message}
-        </p>
+        <p className="text-sm text-red-700">{(itinerary.error as Error).message}</p>
 
         <button
           type="button"
@@ -48,9 +46,7 @@ export function ItineraryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-ink-900">
-          Itinerary
-        </h1>
+        <h1 className="text-2xl font-semibold text-ink-900">Itinerary</h1>
 
         <p className="mt-1 text-sm text-ink-700">
           View and manage the events planned for each day of your trip.

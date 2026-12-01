@@ -30,11 +30,7 @@
 import { useState } from 'react';
 
 // -------------------- Lib imports --------------------
-import {
-  buildDirectionsUrl,
-  buildStaticMapUrl,
-  isPlottableCoordinate,
-} from '../lib/staticMap';
+import { buildDirectionsUrl, buildStaticMapUrl, isPlottableCoordinate } from '../lib/staticMap';
 
 // -------------------- Constants --------------------
 
@@ -138,9 +134,7 @@ export function MapView({ latitude, longitude, label, zoom, className }: MapView
       )}
 
       <figcaption className="mt-2 flex items-center justify-between gap-3">
-        {!showImage && (
-          <span className="text-xs text-ink-700">Map preview unavailable.</span>
-        )}
+        {!showImage && <span className="text-xs text-ink-700">Map preview unavailable.</span>}
 
         <a
           href={buildDirectionsUrl(latitude, longitude)}

@@ -14,12 +14,8 @@ import { del, get, patch, post } from '../lib/api';
 // -------------------- Service Functions --------------------
 
 /** GET /api/trips/:tripId/itinerary */
-export function fetchItinerary(
-  tripId: string,
-): Promise<ItineraryResponse> {
-  return get<ItineraryResponse>(
-    `/trips/${tripId}/itinerary`,
-  );
+export function fetchItinerary(tripId: string): Promise<ItineraryResponse> {
+  return get<ItineraryResponse>(`/trips/${tripId}/itinerary`);
 }
 
 /** GET /api/trips/:tripId/itinerary/:eventId */
@@ -27,16 +23,11 @@ export function fetchItineraryEvent(
   tripId: string,
   itineraryEventId: string,
 ): Promise<ItineraryEventDetailResponse> {
-  return get<ItineraryEventDetailResponse>(
-    `/trips/${tripId}/itinerary/${itineraryEventId}`,
-  );
+  return get<ItineraryEventDetailResponse>(`/trips/${tripId}/itinerary/${itineraryEventId}`);
 }
 
 /** POST /api/trips/:tripId/itinerary */
-export function createItineraryEvent(
-  tripId: string,
-  body: CreateItineraryEventBody,
-) {
+export function createItineraryEvent(tripId: string, body: CreateItineraryEventBody) {
   return post<{ event: ItineraryEventDetailResponse['itineraryEvent'] }>(
     `/trips/${tripId}/itinerary`,
     body,
@@ -56,11 +47,6 @@ export function updateItineraryEvent(
 }
 
 /** DELETE /api/trips/:tripId/itinerary/:eventId */
-export function deleteItineraryEvent(
-  tripId: string,
-  itineraryEventId: string,
-): Promise<void> {
-  return del(
-    `/trips/${tripId}/itinerary/${itineraryEventId}`,
-  );
+export function deleteItineraryEvent(tripId: string, itineraryEventId: string): Promise<void> {
+  return del(`/trips/${tripId}/itinerary/${itineraryEventId}`);
 }

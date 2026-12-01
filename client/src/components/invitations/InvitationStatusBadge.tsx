@@ -34,9 +34,7 @@ const LABELS: Record<InvitationStatus, string> = {
 // -------------------- Component --------------------
 export function InvitationStatusBadge({ status }: { status: InvitationStatus }) {
   return (
-    <span
-      className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${STYLES[status]}`}
-    >
+    <span className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${STYLES[status]}`}>
       {LABELS[status]}
     </span>
   );

@@ -21,11 +21,7 @@
 import { useState } from 'react';
 
 // -------------------- Type imports --------------------
-import type {
-  ItineraryDay,
-  ItineraryEvent,
-  ItineraryEventDetail,
-} from '../../types/api';
+import type { ItineraryDay, ItineraryEvent, ItineraryEventDetail } from '../../types/api';
 
 // -------------------- Component imports --------------------
 import { EmptyState } from '../list/EmptyState';
@@ -69,13 +65,9 @@ function getLocalDateKey(value: string): string {
 function getTripDays(startDate: string, endDate: string): ItineraryDay[] {
   const days: ItineraryDay[] = [];
 
-  const [startYear, startMonth, startDay] = startDate
-    .split('-')
-    .map(Number);
+  const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
 
-  const [endYear, endMonth, endDay] = endDate
-    .split('-')
-    .map(Number);
+  const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
 
   const current = new Date(startYear, startMonth - 1, startDay);
   const end = new Date(endYear, endMonth - 1, endDay);
@@ -146,10 +138,7 @@ function EventRow({
     >
       {/* A timeline marker. Decorative, so it is hidden from screen readers -
           it carries no information the text below does not. */}
-      <span
-        aria-hidden="true"
-        className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"
-      />
+      <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600" />
 
       {/* min-w-0 is what lets `truncate` work on the children. Without it a
           flex item refuses to shrink below its content and a long title
@@ -183,19 +172,13 @@ export function ItineraryList({
   showAddEvent = true,
   columns = 1,
 }: ItineraryListProps) {
-  const [selectedEventId, setSelectedEventId] = useState<
-    string | undefined
-  >(undefined);
+  const [selectedEventId, setSelectedEventId] = useState<string | undefined>(undefined);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
-  const [editingEvent, setEditingEvent] = useState<
-    ItineraryEventDetail | undefined
-  >(undefined);
+  const [editingEvent, setEditingEvent] = useState<ItineraryEventDetail | undefined>(undefined);
 
-  const selectedEvent = events.find(
-    (event) => event.id === selectedEventId,
-  );
+  const selectedEvent = events.find((event) => event.id === selectedEventId);
 
   function handleEdit(event: ItineraryEventDetail) {
     setEditingEvent(event);
@@ -204,9 +187,7 @@ export function ItineraryList({
 
   const days = getTripDays(startDate, endDate);
 
-  const daysByDate = new Map(
-    days.map((day) => [day.date, day]),
-  );
+  const daysByDate = new Map(days.map((day) => [day.date, day]));
 
   events.forEach((event) => {
     const localDate = getLocalDateKey(event.startDateTime);
@@ -222,8 +203,7 @@ export function ItineraryList({
    * the row by default, so a day with six events would blow an empty day up
    * into a tall box of nothing next to it.
    */
-  const dayLayout =
-    columns === 2 ? 'grid gap-4 lg:grid-cols-2 lg:items-start' : 'space-y-4';
+  const dayLayout = columns === 2 ? 'grid gap-4 lg:grid-cols-2 lg:items-start' : 'space-y-4';
 
   return (
     <div className="space-y-6">
@@ -249,43 +229,29 @@ export function ItineraryList({
         <div className={dayLayout}>
           {days.map((day) => {
             const sortedEvents = [...day.events].sort(
-              (a, b) =>
-                new Date(a.startDateTime).getTime() -
-                new Date(b.startDateTime).getTime(),
+              (a, b) => new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime(),
             );
 
             return (
-              <section
-                key={day.date}
-                className="rounded-lg border border-ink-300 bg-ink-50 p-5"
-              >
+              <section key={day.date} className="rounded-lg border border-ink-300 bg-ink-50 p-5">
                 {/* The day card's header, matching the overview cards: the
                     label on the left, a count pill on the right. */}
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-ink-900">
-                    {formatDate(day.date)}
-                  </h3>
+                  <h3 className="font-semibold text-ink-900">{formatDate(day.date)}</h3>
 
                   {sortedEvents.length > 0 && (
                     <span className="rounded-full bg-ink-100 px-3 py-1 text-xs font-medium text-ink-900">
-                      {sortedEvents.length}{' '}
-                      {sortedEvents.length === 1 ? 'event' : 'events'}
+                      {sortedEvents.length} {sortedEvents.length === 1 ? 'event' : 'events'}
                     </span>
                   )}
                 </div>
 
                 {sortedEvents.length === 0 ? (
-                  <p className="text-sm text-ink-700">
-                    No events scheduled for this day.
-                  </p>
+                  <p className="text-sm text-ink-700">No events scheduled for this day.</p>
                 ) : (
                   <div className="space-y-2">
                     {sortedEvents.map((event) => (
-                      <EventRow
-                        key={event.id}
-                        event={event}
-                        onSelect={setSelectedEventId}
-                      />
+                      <EventRow key={event.id} event={event} onSelect={setSelectedEventId} />
                     ))}
                   </div>
                 )}

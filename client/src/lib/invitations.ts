@@ -59,9 +59,7 @@ export function describeExpiry(expiresAt: string, now: Date = new Date()): strin
 
   if (expires.getTime() <= now.getTime()) return 'Expired';
 
-  const days = Math.round(
-    (startOfDay(expires).getTime() - startOfDay(now).getTime()) / MS_PER_DAY,
-  );
+  const days = Math.round((startOfDay(expires).getTime() - startOfDay(now).getTime()) / MS_PER_DAY);
 
   if (days <= 0) return 'Expires today';
   if (days === 1) return 'Expires tomorrow';

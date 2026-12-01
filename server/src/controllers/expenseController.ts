@@ -28,11 +28,7 @@ import badRequest from '../utils/badRequest';
 import unauthorized from '../utils/unauthorized';
 import notFound from '../utils/notFound';
 import { splitEqually } from '../utils/money';
-import {
-  balancesNetToZero,
-  computeBalances,
-  settleBalances,
-} from '../utils/settlement';
+import { balancesNetToZero, computeBalances, settleBalances } from '../utils/settlement';
 
 // -------------------- Shared Selects --------------------
 
@@ -386,8 +382,7 @@ export async function getTripBalances(req: Request, res: Response) {
     })),
     // Saves the client finding itself in the array for the one number the
     // page shows without opening anything.
-    yourBalanceCents:
-      balances.find((entry) => entry.userId === req.user!.id)?.balanceCents ?? 0,
+    yourBalanceCents: balances.find((entry) => entry.userId === req.user!.id)?.balanceCents ?? 0,
   });
 }
 

@@ -8,11 +8,7 @@
 
 // -------------------- Type imports --------------------
 
-import type {
-  ReservationDetail,
-  ReservationListItem,
-  ReservationType,
-} from '../../types/api';
+import type { ReservationDetail, ReservationListItem, ReservationType } from '../../types/api';
 
 // -------------------- Component imports --------------------
 
@@ -81,10 +77,7 @@ export function ReservationDetailModal({
 }: ReservationDetailModalProps) {
   // ----- 1. Fetch full reservation details -----
 
-  const detailQuery = useReservation(
-    tripId,
-    reservation?.id,
-  );
+  const detailQuery = useReservation(tripId, reservation?.id);
 
   const detail = detailQuery.data?.reservation;
 
@@ -123,32 +116,20 @@ export function ReservationDetailModal({
     >
       {detail && (
         <>
-          <DetailField label="Reservation Type">
-            {formatReservationType(detail.type)}
-          </DetailField>
+          <DetailField label="Reservation Type">{formatReservationType(detail.type)}</DetailField>
 
-          <DetailField label="Confirmation Number">
-            {detail.confirmationNumber}
-          </DetailField>
+          <DetailField label="Confirmation Number">{detail.confirmationNumber}</DetailField>
 
           {/* Provider is not yet stored by the backend. */}
-          <DetailField label="Provider">
-            Not recorded
-          </DetailField>
+          <DetailField label="Provider">Not recorded</DetailField>
 
           <DetailField label="Cost">
-            {detail.costCents === null
-              ? null
-              : formatCents(detail.costCents)}
+            {detail.costCents === null ? null : formatCents(detail.costCents)}
           </DetailField>
 
-          <DetailField label="Start Date/Time">
-            {formatDateTime(detail.startDateTime)}
-          </DetailField>
+          <DetailField label="Start Date/Time">{formatDateTime(detail.startDateTime)}</DetailField>
 
-          <DetailField label="End Date/Time">
-            {formatDateTime(detail.endDateTime)}
-          </DetailField>
+          <DetailField label="End Date/Time">{formatDateTime(detail.endDateTime)}</DetailField>
 
           <DetailField label="Location" full>
             {detail.locationName}

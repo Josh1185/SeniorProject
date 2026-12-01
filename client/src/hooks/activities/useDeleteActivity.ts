@@ -11,7 +11,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 // -------------------- Lib imports --------------------
 import { activityKeys, itineraryKeys } from '../../lib/queryKeys';
 
-
 // -------------------- Service imports --------------------
 import { deleteActivity } from '../../services/activityService';
 

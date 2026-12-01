@@ -1,4 +1,3 @@
-
 /**
  * FILE: ReservationFormModal.tsx
  * DESCRIPTION: One form for creating and editing all reservation types.
@@ -11,22 +10,14 @@
 import type { FormEvent } from 'react';
 import type { LocationValue } from '../../lib/location';
 
-import type {
-  CreateReservationBody,
-  ReservationDetail,
-  ReservationType,
-} from '../../types/api';
+import type { CreateReservationBody, ReservationDetail, ReservationType } from '../../types/api';
 
 // -------------------- Module and lib imports --------------------
 
 import { useState } from 'react';
 import { emptyLocation } from '../../lib/location';
 
-import {
-  centsToDollars,
-  dollarsToCents,
-  MAX_AMOUNT_CENTS,
-} from '../../lib/money';
+import { centsToDollars, dollarsToCents, MAX_AMOUNT_CENTS } from '../../lib/money';
 
 // -------------------- Hook imports --------------------
 
@@ -64,9 +55,7 @@ interface ReservationFormValues {
   notes: string;
 }
 
-type FormErrors = Partial<
-  Record<keyof ReservationFormValues, string>
->;
+type FormErrors = Partial<Record<keyof ReservationFormValues, string>>;
 
 // -------------------- Reservation Types --------------------
 
@@ -96,9 +85,7 @@ function toLocalDateTime(value: string | null): string {
     return '';
   }
 
-  const localDate = new Date(
-    date.getTime() - date.getTimezoneOffset() * 60_000,
-  );
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
 
   return localDate.toISOString().slice(0, 16);
 }
@@ -129,9 +116,7 @@ function optionalText(value: string): string | null {
  * Reconstructs LocationPicker's controlled value when editing.
  * Preserves coordinates from the existing reservation.
  */
-function initialLocation(
-  reservation: ReservationDetail | undefined,
-): LocationValue {
+function initialLocation(reservation: ReservationDetail | undefined): LocationValue {
   if (!reservation) {
     return emptyLocation;
   }
@@ -145,23 +130,16 @@ function initialLocation(
 }
 
 /** Starting form values for create or edit mode. */
-function initialValues(
-  reservation: ReservationDetail | undefined,
-): ReservationFormValues {
+function initialValues(reservation: ReservationDetail | undefined): ReservationFormValues {
   return {
     type: reservation?.type ?? '',
     name: reservation?.name ?? '',
     confirmationNumber: reservation?.confirmationNumber ?? '',
-    startDateTime: toLocalDateTime(
-      reservation?.startDateTime ?? null,
-    ),
-    endDateTime: toLocalDateTime(
-      reservation?.endDateTime ?? null,
-    ),
+    startDateTime: toLocalDateTime(reservation?.startDateTime ?? null),
+    endDateTime: toLocalDateTime(reservation?.endDateTime ?? null),
     locationName: reservation?.locationName ?? '',
     cost:
-      reservation?.costCents === null ||
-      reservation?.costCents === undefined
+      reservation?.costCents === null || reservation?.costCents === undefined
         ? ''
         : centsToDollars(reservation.costCents),
     notes: reservation?.notes ?? '',
@@ -180,35 +158,25 @@ export function ReservationFormModal({
 
   // ----- 1. Form state -----
 
-  const [values, setValues] = useState<ReservationFormValues>(
-    () => initialValues(reservation),
-  );
+  const [values, setValues] = useState<ReservationFormValues>(() => initialValues(reservation));
 
   /**
    * LocationPicker is controlled separately because it updates
    * the address and coordinates together.
    */
-  const [location, setLocation] = useState<LocationValue>(
-    () => initialLocation(reservation),
-  );
+  const [location, setLocation] = useState<LocationValue>(() => initialLocation(reservation));
 
-  const [fieldErrors, setFieldErrors] =
-    useState<FormErrors>({});
+  const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
 
-  const [formError, setFormError] =
-    useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // ----- 2. Mutations -----
 
   const createMutation = useCreateReservation(tripId ?? '');
 
-  const updateMutation = useUpdateReservation(
-    tripId ?? '',
-    reservation?.id ?? '',
-  );
+  const updateMutation = useUpdateReservation(tripId ?? '', reservation?.id ?? '');
 
-  const isPending =
-    createMutation.isPending || updateMutation.isPending;
+  const isPending = createMutation.isPending || updateMutation.isPending;
 
   // ----- 3. Update a form field -----
 
@@ -257,13 +225,8 @@ export function ReservationFormModal({
     if (values.cost.trim()) {
       const parsed = dollarsToCents(values.cost.trim());
 
-      if (
-        parsed === null ||
-        parsed < 0 ||
-        parsed > MAX_AMOUNT_CENTS
-      ) {
-        errors.cost =
-          'Enter a valid, non-negative dollar amount.';
+      if (parsed === null || parsed < 0 || parsed > MAX_AMOUNT_CENTS) {
+        errors.cost = 'Enter a valid, non-negative dollar amount.';
       } else {
         costCents = parsed;
       }
@@ -274,22 +237,15 @@ export function ReservationFormModal({
     const endDateTime = toApiDateTime(values.endDateTime);
 
     if (values.startDateTime && !startDateTime) {
-      errors.startDateTime =
-        'Enter a valid start date and time.';
+      errors.startDateTime = 'Enter a valid start date and time.';
     }
 
     if (values.endDateTime && !endDateTime) {
-      errors.endDateTime =
-        'Enter a valid end date and time.';
+      errors.endDateTime = 'Enter a valid end date and time.';
     }
 
-    if (
-      startDateTime &&
-      endDateTime &&
-      new Date(endDateTime) < new Date(startDateTime)
-    ) {
-      errors.endDateTime =
-        'End date must be after the start date.';
+    if (startDateTime && endDateTime && new Date(endDateTime) < new Date(startDateTime)) {
+      errors.endDateTime = 'End date must be after the start date.';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -316,15 +272,11 @@ export function ReservationFormModal({
     const body: CreateReservationBody = {
       type: values.type,
       name,
-      confirmationNumber: optionalText(
-        values.confirmationNumber,
-      ),
+      confirmationNumber: optionalText(values.confirmationNumber),
       startDateTime,
       endDateTime,
       locationName: optionalText(values.locationName),
-      locationAddress: optionalText(
-        location.fullAddress ?? location.label,
-      ),
+      locationAddress: optionalText(location.fullAddress ?? location.label),
       latitude: location.latitude,
       longitude: location.longitude,
       costCents,
@@ -342,26 +294,15 @@ export function ReservationFormModal({
 
       onClose();
     } catch (error) {
-      setFormError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to save the reservation.',
-      );
+      setFormError(error instanceof Error ? error.message : 'Unable to save the reservation.');
     }
   }
 
   // ----- 7. Render -----
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      title={isEdit ? 'Edit Reservation' : 'Add Reservation'}
-    >
-      <form
-        onSubmit={(event) => void handleSubmit(event)}
-        className="space-y-4"
-      >
+    <Modal open={open} onClose={onClose} title={isEdit ? 'Edit Reservation' : 'Add Reservation'}>
+      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
         {/* Reservation Name */}
         <TextField
           label="Reservation Name"
@@ -369,31 +310,20 @@ export function ReservationFormModal({
           required
           maxLength={200}
           value={values.name}
-          onChange={(event) =>
-            updateField('name', event.target.value)
-          }
+          onChange={(event) => updateField('name', event.target.value)}
           error={fieldErrors.name}
           placeholder="Hilton New York"
         />
 
         {/* Reservation Type */}
-        <FormField
-          label="Reservation Type"
-          required
-          error={fieldErrors.type}
-        >
+        <FormField label="Reservation Type" required error={fieldErrors.type}>
           {({ id, describedBy, invalid }) => (
             <select
               id={id}
               name="type"
               required
               value={values.type}
-              onChange={(event) =>
-                updateField(
-                  'type',
-                  event.target.value as ReservationType | '',
-                )
-              }
+              onChange={(event) => updateField('type', event.target.value as ReservationType | '')}
               aria-describedby={describedBy}
               aria-invalid={invalid}
               className={`${controlClasses(invalid)} cursor-pointer`}
@@ -415,33 +345,20 @@ export function ReservationFormModal({
           name="confirmationNumber"
           maxLength={200}
           value={values.confirmationNumber}
-          onChange={(event) =>
-            updateField(
-              'confirmationNumber',
-              event.target.value,
-            )
-          }
+          onChange={(event) => updateField('confirmationNumber', event.target.value)}
           placeholder="ABC123"
         />
 
         {/* Start and End Date/Time */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField
-            label="Start Date/Time"
-            error={fieldErrors.startDateTime}
-          >
+          <FormField label="Start Date/Time" error={fieldErrors.startDateTime}>
             {({ id, describedBy, invalid }) => (
               <input
                 id={id}
                 name="startDateTime"
                 type="datetime-local"
                 value={values.startDateTime}
-                onChange={(event) =>
-                  updateField(
-                    'startDateTime',
-                    event.target.value,
-                  )
-                }
+                onChange={(event) => updateField('startDateTime', event.target.value)}
                 aria-describedby={describedBy}
                 aria-invalid={invalid}
                 className={controlClasses(invalid)}
@@ -449,22 +366,14 @@ export function ReservationFormModal({
             )}
           </FormField>
 
-          <FormField
-            label="End Date/Time"
-            error={fieldErrors.endDateTime}
-          >
+          <FormField label="End Date/Time" error={fieldErrors.endDateTime}>
             {({ id, describedBy, invalid }) => (
               <input
                 id={id}
                 name="endDateTime"
                 type="datetime-local"
                 value={values.endDateTime}
-                onChange={(event) =>
-                  updateField(
-                    'endDateTime',
-                    event.target.value,
-                  )
-                }
+                onChange={(event) => updateField('endDateTime', event.target.value)}
                 aria-describedby={describedBy}
                 aria-invalid={invalid}
                 className={controlClasses(invalid)}
@@ -479,12 +388,7 @@ export function ReservationFormModal({
           name="locationName"
           maxLength={200}
           value={values.locationName}
-          onChange={(event) =>
-            updateField(
-              'locationName',
-              event.target.value,
-            )
-          }
+          onChange={(event) => updateField('locationName', event.target.value)}
           placeholder="Hilton New York"
           hint="Optional name for the hotel, restaurant, or venue."
         />
@@ -516,9 +420,7 @@ export function ReservationFormModal({
           inputMode="decimal"
           autoComplete="off"
           value={values.cost}
-          onChange={(event) =>
-            updateField('cost', event.target.value)
-          }
+          onChange={(event) => updateField('cost', event.target.value)}
           error={fieldErrors.cost}
           placeholder="850.00"
           hint="US dollars. Optional."
@@ -531,9 +433,7 @@ export function ReservationFormModal({
           rows={3}
           maxLength={2000}
           value={values.notes}
-          onChange={(event) =>
-            updateField('notes', event.target.value)
-          }
+          onChange={(event) => updateField('notes', event.target.value)}
           placeholder="Anything worth remembering"
         />
 
@@ -560,11 +460,7 @@ export function ReservationFormModal({
             disabled={isPending}
             className="cursor-pointer rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white duration-150 hover:bg-brand-700 disabled:opacity-50"
           >
-            {isPending
-              ? 'Saving…'
-              : isEdit
-                ? 'Save Changes'
-                : 'Add Reservation'}
+            {isPending ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Reservation'}
           </button>
         </div>
       </form>

@@ -99,7 +99,13 @@ function BalanceRow({ entry, isYou }: { entry: MemberBalance; isYou: boolean }) 
 }
 
 /** One payment in the settlement plan. */
-function SettlementRow({ settlement, youId }: { settlement: Settlement; youId: string | undefined }) {
+function SettlementRow({
+  settlement,
+  youId,
+}: {
+  settlement: Settlement;
+  youId: string | undefined;
+}) {
   const youPay = settlement.from.id === youId;
   const youReceive = settlement.to.id === youId;
 
@@ -176,9 +182,9 @@ export function BalancesModal({ open, onClose, tripId }: BalancesModalProps) {
                 </ul>
 
                 <p className="mt-2 text-xs text-ink-700">
-                  {data.settlements.length}{' '}
-                  {data.settlements.length === 1 ? 'payment' : 'payments'} clears every balance.
-                  TripSquad does not move money - settle up however you normally would.
+                  {data.settlements.length} {data.settlements.length === 1 ? 'payment' : 'payments'}{' '}
+                  clears every balance. TripSquad does not move money - settle up however you
+                  normally would.
                 </p>
               </>
             )}
@@ -193,11 +199,7 @@ export function BalancesModal({ open, onClose, tripId }: BalancesModalProps) {
 
               <ul className="mt-2 space-y-2">
                 {data.balances.map((entry) => (
-                  <BalanceRow
-                    key={entry.user.id}
-                    entry={entry}
-                    isYou={entry.user.id === youId}
-                  />
+                  <BalanceRow key={entry.user.id} entry={entry} isYou={entry.user.id === youId} />
                 ))}
               </ul>
 

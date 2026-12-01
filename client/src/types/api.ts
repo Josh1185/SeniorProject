@@ -383,10 +383,9 @@ export interface CreateItineraryEventBody {
   reservationId?: string | null;
 }
 
-export type UpdateItineraryEventBody =
-  Omit<Partial<CreateItineraryEventBody>, 'timeZone'> & {
-    timeZone: string;
-  };
+export type UpdateItineraryEventBody = Omit<Partial<CreateItineraryEventBody>, 'timeZone'> & {
+  timeZone: string;
+};
 
 // -------------------- Invitations --------------------
 

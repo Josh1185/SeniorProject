@@ -62,10 +62,7 @@ export function fetchExpenses(
 }
 
 /** GET /api/trips/:tripId/expenses/:expenseId */
-export function fetchExpense(
-  tripId: string,
-  expenseId: string,
-): Promise<ExpenseDetailResponse> {
+export function fetchExpense(tripId: string, expenseId: string): Promise<ExpenseDetailResponse> {
   return get<ExpenseDetailResponse>(`/trips/${tripId}/expenses/${expenseId}`);
 }
 

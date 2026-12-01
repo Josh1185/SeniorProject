@@ -25,8 +25,7 @@ export function useCreateItineraryEvent(tripId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (body: CreateItineraryEventBody) =>
-      createItineraryEvent(tripId, body),
+    mutationFn: (body: CreateItineraryEventBody) => createItineraryEvent(tripId, body),
 
     onSuccess: () => {
       void queryClient.invalidateQueries({

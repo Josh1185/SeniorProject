@@ -460,8 +460,7 @@ export function OverviewPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-ink-700">
-                  Showing {expenseItems.length}{' '}
-                  {expenseItems.length === 1 ? 'expense' : 'expenses'}
+                  Showing {expenseItems.length} {expenseItems.length === 1 ? 'expense' : 'expenses'}
                 </p>
 
                 <Link to="expenses" className="text-xs font-medium text-brand-600 hover:underline">

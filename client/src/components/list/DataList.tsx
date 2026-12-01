@@ -1,10 +1,18 @@
-
 /**
  * FILE: DataList.tsx
  * DESCRIPTION: A list that is a table on desktop and stacked cards on mobile.
  *              Supports optional item selection for detail modals.
  *
- * LAST UPDATED: 2026-11-02 - Added optional item click support.
+ *              THE `group` CLASS IS LOAD-BEARING. It is what lets a cell react
+ *              to the ROW being hovered: the expense list highlights its title
+ *              in brand-600 because the title is its own <button> with a hover
+ *              state, but a row that is clickable as a whole cannot nest a
+ *              button inside it without creating two overlapping click
+ *              targets. `group` on the row plus `group-hover:` on the title
+ *              cell gets the same look with one target.
+ *
+ * LAST UPDATED: 2026-11-30 - group hover and focus-visible states (Josh Iehle)
+ *               2026-11-02 - Added optional item click support.
  */
 
 // -------------------- Type imports --------------------
@@ -32,13 +40,7 @@ interface DataListProps<T> {
 
 // -------------------- Component --------------------
 
-export function DataList<T>({
-  items,
-  getKey,
-  columns,
-  renderCard,
-  onItemClick,
-}: DataListProps<T>) {
+export function DataList<T>({ items, getKey, columns, renderCard, onItemClick }: DataListProps<T>) {
   return (
     <>
       {/* ==================== Desktop: table ==================== */}
@@ -63,18 +65,11 @@ export function DataList<T>({
             {items.map((item) => (
               <tr
                 key={getKey(item)}
-                onClick={
-                  onItemClick
-                    ? () => onItemClick(item)
-                    : undefined
-                }
+                onClick={onItemClick ? () => onItemClick(item) : undefined}
                 onKeyDown={
                   onItemClick
                     ? (event) => {
-                        if (
-                          event.key === 'Enter' ||
-                          event.key === ' '
-                        ) {
+                        if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault();
                           onItemClick(item);
                         }
@@ -83,17 +78,22 @@ export function DataList<T>({
                 }
                 role={onItemClick ? 'button' : undefined}
                 tabIndex={onItemClick ? 0 : undefined}
-                className={`border-b border-ink-300 duration-150 hover:bg-ink-100 ${
+                /*
+                 * `group` is unconditional so a column can use group-hover:
+                 * whether or not the row itself is clickable.
+                 *
+                 * focus-visible rather than focus: a plain `focus:` leaves the
+                 * row highlighted after a mouse click, which reads as a
+                 * selected state that nothing ever clears.
+                 */
+                className={`group border-b border-ink-300 duration-150 hover:bg-ink-100 ${
                   onItemClick
-                    ? 'cursor-pointer focus:bg-ink-100'
+                    ? 'cursor-pointer focus-visible:bg-ink-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600'
                     : ''
                 }`}
               >
                 {columns.map((column) => (
-                  <td
-                    key={column.header}
-                    className={`px-3 py-3 ${column.className ?? ''}`}
-                  >
+                  <td key={column.header} className={`px-3 py-3 ${column.className ?? ''}`}>
                     {column.cell(item)}
                   </td>
                 ))}
@@ -109,18 +109,11 @@ export function DataList<T>({
         {items.map((item) => (
           <li
             key={getKey(item)}
-            onClick={
-              onItemClick
-                ? () => onItemClick(item)
-                : undefined
-            }
+            onClick={onItemClick ? () => onItemClick(item) : undefined}
             onKeyDown={
               onItemClick
                 ? (event) => {
-                    if (
-                      event.key === 'Enter' ||
-                      event.key === ' '
-                    ) {
+                    if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
                       onItemClick(item);
                     }
@@ -129,9 +122,14 @@ export function DataList<T>({
             }
             role={onItemClick ? 'button' : undefined}
             tabIndex={onItemClick ? 0 : undefined}
+            /*
+             * `group` again, so a card can fill in on hover the way the
+             * expense card does. The card itself carries the border and the
+             * radius; this element only carries the interaction.
+             */
             className={
               onItemClick
-                ? 'cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600'
+                ? 'group cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:outline-none'
                 : undefined
             }
           >

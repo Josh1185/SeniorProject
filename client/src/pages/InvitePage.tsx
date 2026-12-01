@@ -80,9 +80,7 @@ export function InvitePage() {
             : 'The link may have been revoked, already used, or expired.'}
         </p>
 
-        <p className="mt-2 text-sm text-ink-700">
-          Ask whoever invited you for a new link.
-        </p>
+        <p className="mt-2 text-sm text-ink-700">Ask whoever invited you for a new link.</p>
 
         <Link
           to="/dashboard"
@@ -130,8 +128,8 @@ export function InvitePage() {
   return (
     <Panel>
       <p className="text-sm text-ink-700">
-        <span className="font-medium text-ink-900">{invitation.invitedBy.displayName}</span>{' '}
-        invited you to join
+        <span className="font-medium text-ink-900">{invitation.invitedBy.displayName}</span> invited
+        you to join
       </p>
 
       <h1 className="mt-1 text-2xl font-semibold text-ink-900">{invitation.trip.name}</h1>
@@ -181,8 +179,8 @@ export function InvitePage() {
       {/* Stated rather than implied. Someone who was forwarded this link can
           join, and the person who sent it should not be surprised by that. */}
       <p className="mt-4 text-xs text-ink-700">
-        Accepting adds your account to this trip. Anyone with this link can join, so do not
-        share it further.
+        Accepting adds your account to this trip. Anyone with this link can join, so do not share it
+        further.
       </p>
     </Panel>
   );

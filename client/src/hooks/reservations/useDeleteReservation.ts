@@ -10,10 +10,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { reservationKeys, itineraryKeys } from '../../lib/queryKeys';
 import { deleteReservation } from '../../services/reservationService';
 
-export function useDeleteReservation(
-  tripId: string,
-  reservationId: string,
-) {
+export function useDeleteReservation(tripId: string, reservationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({

@@ -21,10 +21,7 @@ import type { UpdateItineraryEventBody } from '../../types/api';
 
 // -------------------- Hook --------------------
 
-export function useUpdateItineraryEvent(
-  tripId: string,
-  itineraryEventId: string,
-) {
+export function useUpdateItineraryEvent(tripId: string, itineraryEventId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
